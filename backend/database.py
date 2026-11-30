@@ -18,7 +18,7 @@ engine = create_async_engine(SQLALCHEMY_DATABASE_URL,
                        pool_pre_ping=True,
                        pool_recycle=300)
 
-SessionLocal = async_sessionmaker(class_=AsyncSession, bind=engine, autocommit = False, autoflush=False)
+SessionLocal = async_sessionmaker(class_=AsyncSession, bind=engine, autocommit = False, autoflush=False, expire_on_commit=False)
 
 class Base(DeclarativeBase):
     pass
@@ -29,6 +29,6 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
 
 async def create_tables():
     async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all())
+        await conn.run_sync(Base.metadata.create_all)
 
 db_dependency = Annotated[AsyncSession, Depends(get_db)]

@@ -7,7 +7,7 @@ from pgvector.sqlalchemy import Vector
 class Schemes(Base):
     __tablename__="scheme_table"
     id = Column(Integer, primary_key=True, nullable=False, unique=True)
-    scheme_code = Column(String, nullable=False)
+    scheme_code = Column(String, nullable=False, unique=True)
     title_en = Column(String, nullable=False)
     summary_en = Column(String, nullable=False)
     target_gender = Column(String, nullable=False)
