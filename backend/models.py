@@ -1,7 +1,5 @@
-from operator import index
-from typing import Optional
 
-from database import Base
+from backend.database import Base
 from sqlalchemy import Column, Integer, String, Boolean, Float, Text, ARRAY, ForeignKey
 from sqlalchemy.dialects.postgresql import JSONB
 from pgvector.sqlalchemy import Vector
@@ -9,7 +7,7 @@ from pgvector.sqlalchemy import Vector
 class Schemes(Base):
     __tablename__="scheme_table"
     id = Column(Integer, primary_key=True, nullable=False, unique=True)
-    scheme_code = Column(String, nullable=False)
+    scheme_code = Column(String, nullable=False, unique=True)
     title_en = Column(String, nullable=False)
     summary_en = Column(String, nullable=False)
     target_gender = Column(String, nullable=False)
@@ -46,7 +44,7 @@ class User(Base):
     __tablename__="user_login_info"
     id=Column(Integer, primary_key=True,nullable=False,unique=True)
     name=Column(String, nullable=False)
-    username=Column(String, nullable=False, unique=True)
+    user_name=Column(String, nullable=False, unique=True)
     password=Column(String, nullable=False)
 
 class Conversation(Base):

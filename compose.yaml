@@ -1,4 +1,3 @@
-
 name: scheme-matchmaker
 
 services:
@@ -28,10 +27,11 @@ services:
       retries: 10
       start_period: 5s
 
+
   backend:
     build:
-      context: ./backend
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: backend/Dockerfile
 
     container_name: wsm-backend
     restart: unless-stopped
@@ -46,11 +46,12 @@ services:
       - "127.0.0.1:8000:8000"
 
     volumes:
-      - ./backend:/app
+      - ./backend:/app/backend
 
     depends_on:
       db:
         condition: service_healthy
+
 
 volumes:
   postgres_data:
