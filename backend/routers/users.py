@@ -37,3 +37,8 @@ async def user_signup(user_info: UserInfo, db: db_dependency):
     return {"message" : "user registered successfully",
             "user_id" : user.id}
 
+@router.get('/get_user', status_code=status.HTTP_200_OK)
+async def get_user(db:db_dependency):
+    result = await db.execute(select(User))
+    users = result.scalars().all()
+    return users
