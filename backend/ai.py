@@ -1,13 +1,14 @@
 import os
-
-
+from pathlib import Path
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 from tavily import TavilyClient
 
 
-load_dotenv()
+load_dotenv(
+    Path(__file__).resolve().parent.parent / ".env"
+)
 
 client = genai.Client()
 tavily = TavilyClient(api_key=os.getenv("TAVILY_API_KEY"))
