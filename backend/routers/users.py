@@ -48,7 +48,7 @@ async def verify_user(user_name: str, user_password: str, db: AsyncSession):
     user = result.scalar_one_or_none()
     if user is None:
         raise HTTPException(status_code=401, detail="Invalid Username or Password")
-    password_verify = pwd_context(user_password, user.password)
+    password_verify = pwd_context.verify(user_password, user.password)
     if not password_verify:
         raise HTTPException(status_code=401, detail="Invalid Username or Password")
     return user
