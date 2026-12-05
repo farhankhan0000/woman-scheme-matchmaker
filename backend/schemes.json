@@ -19,7 +19,7 @@
   "requires_udyam": false,
   "requires_gst": false,
   "other_registrations": [],
-  "embedding_text": "Mahila Coir Yojana supports rural women artisans in coir-producing regions through two months of skill training with a 1000 rupee monthly stipend and subsidised spinning equipment. Helps women start coir yarn, rope, mat, and coconut fibre businesses using motorised ratt, traditional ratt, or electronic ratt machines with 75 percent subsidy up to 7500 rupees (3200 rupees ceiling for select traditional/electronic ratts).",
+  "embedding_text": "Mahila Coir Yojana supports rural women artisans in coir-producing regions through two months of skill training with a 3000 rupee monthly stipend and subsidised spinning equipment. Helps women start coir yarn, rope, mat, and coconut fibre businesses using motorised ratt, traditional ratt, or electronic ratt machines with 75 percent subsidy up to 7500 rupees (3200 rupees ceiling for select traditional/electronic ratts).",
   "scheme_specific_fields": [
     {
       "name": "coir_artisan_status",
