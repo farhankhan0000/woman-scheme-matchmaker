@@ -1,17 +1,23 @@
 import os
 import jwt
 from sqlalchemy.ext.asyncio import AsyncSession
-from fastapi import HTTPException, status
+from fastapi import HTTPException, status, Depends
 from passlib.context import CryptContext
 from datetime import datetime, timedelta, timezone
 from sqlalchemy import select
 from backend.models import User
 from pathlib import Path
 from dotenv import load_dotenv
+from typing import Annotated
+from fastapi.security import HTTPBearer,HTTPAuthorizationCredentials
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 SECRET_KEY = os.getenv("JWT_SECRET_KEY")
+
+bearer_scheme = HTTPBearer()
+
+credential = Annotated[HTTPAuthorizationCredentials, Depends(bearer_scheme)]
 
 if not SECRET_KEY:
     raise RuntimeError("JWT_SECRET_KEY is missing from .env")
@@ -46,3 +52,26 @@ def create_access_token(user_id: int):
     token = jwt.encode(payload, SECRET_KEY, ALGORITHM)
 
     return token
+
+def get_current_user(credentials: credential):
+    token = credentials.credentials
+
+    try:
+        payload = jwt.decode(
+            token,
+            SECRET_KEY,
+            algorithms=[ALGORITHM],
+            options={"requires" : ["sub","exp"]}
+        )
+
+        user_id = int(payload["sub"])
+
+        if user_id <= 0:
+            raise ValueError("Invalid user ID")
+
+    except (jwt.InvalidTokenError, ValueError, TypeError, KeyError):
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,
+                            detail="Could not validate credentials",
+                            headers={"WWW-Authenticate" : "Bearer"})
+
+    return user_id
