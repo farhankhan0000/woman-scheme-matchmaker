@@ -1,18 +1,14 @@
 from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel, Field
 from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
 from backend.models import User
-from passlib.context import CryptContext
+from backend.routers.security import verify_user,pwd_context
 from backend.database import db_dependency
 
 router = APIRouter(
     prefix="/users",
     tags=["users"]
 )
-
-pwd_context = CryptContext(schemes=["bcrypt"],
-                           deprecated="auto")
 
 class UserInfo(BaseModel):
     name: str=Field(min_length=1)
@@ -52,13 +48,3 @@ async def get_user(db:db_dependency):
     result = await db.execute(select(User))
     users = result.scalars().all()
     return users
-
-async def verify_user(user_name: str, user_password: str, db: AsyncSession):
-    result = await db.execute(select(User).where(User.user_name == user_name))
-    user = result.scalar_one_or_none()
-    if user is None:
-        raise HTTPException(status_code=401, detail="Invalid Username or Password")
-    password_verify = pwd_context.verify(user_password, user.password)
-    if not password_verify:
-        raise HTTPException(status_code=401, detail="Invalid Username or Password")
-    return user
