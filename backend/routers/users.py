@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from backend.models import User
-from backend.routers.security import verify_user,pwd_context
+from backend.routers.security import verify_user,pwd_context,create_access_token
 from backend.database import db_dependency
 
 router = APIRouter(
@@ -40,7 +40,11 @@ async def user_signup(user_info: UserInfo, db: db_dependency):
 @router.post('/login', status_code=status.HTTP_200_OK)
 async def user_login(db: db_dependency, user_verify: UserVerification):
     user = await verify_user(user_verify.user_name, user_verify.password, db)
-    return { "message" : "Login Successful", "user_id" : user.id}
+    access_token = create_access_token(user.id)
+    return {
+        "access_token" : access_token,
+        "token_type" : "bearer"
+    }
 
 
 @router.get('/get_user', status_code=status.HTTP_200_OK)
